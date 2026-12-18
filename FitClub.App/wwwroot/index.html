@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FitClub — личный кабинет</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>body{background:#f4f6f8}.card{border:0;box-shadow:0 2px 12px #0000000d}.hidden{display:none}</style>
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark"><div class="container"><span class="navbar-brand">FitClub</span><button id="logout" class="btn btn-outline-light btn-sm hidden">Выйти</button></div></nav>
+<main class="container py-4">
+  <div id="notice" class="alert hidden" role="alert"></div>
+  <section id="login" class="card p-4 mx-auto" style="max-width:430px">
+    <h1 class="h4 mb-3">Вход в систему</h1>
+    <label class="form-label">Логин</label><input id="username" class="form-control mb-2" value="admin">
+    <label class="form-label">Пароль</label><input id="password" type="password" class="form-control mb-3" placeholder="Введите пароль">
+    <button id="loginBtn" class="btn btn-primary">Войти</button>
+    <small class="text-secondary mt-3">Демо: admin / Admin123!; manager / Manager123!; client / Client123!</small>
+  </section>
+  <section id="dashboard" class="hidden">
+    <div class="d-flex justify-content-between align-items-center mb-3"><h1 class="h3">Панель FitClub</h1><span id="who" class="badge text-bg-secondary"></span></div>
+    <div class="row g-3">
+      <div class="col-lg-7"><div class="card p-3"><h2 class="h5">Расписание занятий</h2>
+        <div class="input-group mb-3"><input id="search" class="form-control" placeholder="Поиск занятия"><button id="searchBtn" class="btn btn-outline-primary">Найти</button></div>
+        <div id="classes" class="list-group"></div>
+        <div class="border-top mt-3 pt-3">
+          <h3 class="h6">Изменить занятие (Admin / Manager)</h3>
+          <div class="row g-2">
+            <div class="col-3"><input id="editId" type="number" class="form-control" placeholder="ID"></div>
+            <div class="col-9"><input id="editName" class="form-control" placeholder="Название"></div>
+            <div class="col-6"><input id="editStart" type="datetime-local" class="form-control"></div>
+            <div class="col-3"><input id="editDuration" type="number" class="form-control" placeholder="Мин."></div>
+            <div class="col-3"><input id="editCapacity" type="number" class="form-control" placeholder="Мест"></div>
+            <div class="col-6"><input id="editTrainer" type="number" class="form-control" placeholder="ID тренера"></div>
+            <div class="col-6"><input id="editRoom" class="form-control" placeholder="Зал"></div>
+            <div class="col-12"><button id="updateClassBtn" class="btn btn-warning btn-sm">Сохранить изменения</button></div>
+          </div>
+        </div></div></div>
+      <div class="col-lg-5"><div class="card p-3"><h2 class="h5">Запись на занятие</h2>
+        <label class="form-label">ID клиента</label><input id="clientId" type="number" class="form-control mb-2" placeholder="Например, 1">
+        <label class="form-label">ID занятия</label><input id="classId" type="number" class="form-control mb-3" placeholder="ID из списка">
+        <button id="bookBtn" class="btn btn-success">Записаться</button>
+        <hr><h2 class="h6">Рабочие функции</h2><button id="clientsBtn" class="btn btn-outline-secondary btn-sm">Найти клиентов</button><button id="paymentsBtn" class="btn btn-outline-secondary btn-sm ms-2">Посмотреть платежи</button>
+        <pre id="output" class="small mt-3 text-wrap"></pre></div></div>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body></html>
