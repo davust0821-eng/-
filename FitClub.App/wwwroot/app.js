@@ -34,7 +34,7 @@ $("logout").onclick = async () => { try { await api("/api/auth/logout",{method:"
 $("searchBtn").onclick = loadClasses;
 $("bookBtn").onclick = async () => {
   try {
-    await api("/api/bookings",{method:"POST",body:JSON.stringify({clientId:$("clientId").value,classId:Number($("classId").value)})});
+    await api("/api/bookings",{method:"POST",body:JSON.stringify({clientId:Number($("clientId").value),classId:Number($("classId").value)})});
     notice("Запись создана.", "success");
   } catch(e) { notice(e.message, "danger"); }
 };
@@ -57,5 +57,26 @@ $("updateClassBtn").onclick = async () => {
       room:$("editRoom").value, capacity:Number($("editCapacity").value)
     })});
     notice("Расписание обновлено.", "success"); loadClasses();
+  } catch(e) { notice(e.message, "danger"); }
+};
+
+// Общая функция выводит полученные данные в текстовом виде.
+async function showData(url) {
+  try { $("output").textContent = JSON.stringify(await api(url), null, 2); }
+  catch(e) { notice(e.message, "danger"); }
+}
+$("trainersBtn").onclick = () => showData("/api/trainers");
+$("subscriptionsBtn").onclick = () => showData("/api/subscriptions");
+$("visitsBtn").onclick = () => showData("/api/visits");
+$("clientsBtn").onclick = () => showData("/api/clients");
+$("paymentsBtn").onclick = () => showData("/api/payments");
+$("addClientBtn").onclick = async () => {
+  try {
+    await api("/api/clients", {method:"POST", body:JSON.stringify({
+      lastName:$("newLastName").value, firstName:$("newFirstName").value,
+      middleName:null, phone:$("newPhone").value, email:$("newEmail").value || null, birthDate:null
+    })});
+    notice("Клиент добавлен.", "success");
+    ["newLastName", "newFirstName", "newPhone", "newEmail"].forEach(id => $(id).value = "");
   } catch(e) { notice(e.message, "danger"); }
 };

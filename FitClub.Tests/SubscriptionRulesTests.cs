@@ -20,8 +20,20 @@ public class SubscriptionRulesTests
     [InlineData(0, true)]
     [InlineData(3500, true)]
     [InlineData(-1, false)]
-    public void PriceValidation_Works(decimal price, bool expected)
-    {
-        Assert.Equal(expected, _rules.IsValidPrice(price));
-    }
+    public void PriceValidation_Works(decimal price, bool expected) => Assert.Equal(expected, _rules.IsValidPrice(price));
+
+    [Theory]
+    [InlineData(1, true)]
+    [InlineData(500, true)]
+    [InlineData(0, false)]
+    [InlineData(-10, false)]
+    public void PaymentAmountMustBePositive(decimal amount, bool expected) => Assert.Equal(expected, _rules.IsValidPaymentAmount(amount));
+
+    [Theory]
+    [InlineData(null, true)]
+    [InlineData(1, true)]
+    [InlineData(20, true)]
+    [InlineData(0, false)]
+    [InlineData(-1, false)]
+    public void VisitLimitMustBePositiveOrEmpty(int? limit, bool expected) => Assert.Equal(expected, _rules.IsValidVisitLimit(limit));
 }

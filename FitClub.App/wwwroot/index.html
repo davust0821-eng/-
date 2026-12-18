@@ -15,7 +15,7 @@
     <label class="form-label">Логин</label><input id="username" class="form-control mb-2" value="admin">
     <label class="form-label">Пароль</label><input id="password" type="password" class="form-control mb-3" placeholder="Введите пароль">
     <button id="loginBtn" class="btn btn-primary">Войти</button>
-    <small class="text-secondary mt-3">Демо: admin / Admin123!; manager / Manager123!; client / Client123!</small>
+    <small class="text-secondary mt-3">Демо: admin / Admin123!; manager / Manager123!; client-1 / Client123!</small>
   </section>
   <section id="dashboard" class="hidden">
     <div class="d-flex justify-content-between align-items-center mb-3"><h1 class="h3">Панель FitClub</h1><span id="who" class="badge text-bg-secondary"></span></div>
@@ -40,7 +40,7 @@
         <label class="form-label">ID клиента</label><input id="clientId" type="number" class="form-control mb-2" placeholder="Например, 1">
         <label class="form-label">ID занятия</label><input id="classId" type="number" class="form-control mb-3" placeholder="ID из списка">
         <button id="bookBtn" class="btn btn-success">Записаться</button>
-        <hr><h2 class="h6">Рабочие функции</h2><button id="clientsBtn" class="btn btn-outline-secondary btn-sm">Найти клиентов</button><button id="paymentsBtn" class="btn btn-outline-secondary btn-sm ms-2">Посмотреть платежи</button>
+        <hr><h2 class="h6">Клиенты</h2><div class="row g-2 mb-2"><div class="col-6"><input id="newLastName" class="form-control" placeholder="Фамилия"></div><div class="col-6"><input id="newFirstName" class="form-control" placeholder="Имя"></div><div class="col-6"><input id="newPhone" class="form-control" placeholder="Телефон"></div><div class="col-6"><input id="newEmail" class="form-control" placeholder="E-mail"></div><div class="col-12"><button id="addClientBtn" class="btn btn-primary btn-sm">Добавить клиента</button></div></div><h2 class="h6">Просмотр данных</h2><button id="clientsBtn" class="btn btn-outline-secondary btn-sm">Клиенты</button><button id="trainersBtn" class="btn btn-outline-secondary btn-sm ms-1">Тренеры</button><button id="subscriptionsBtn" class="btn btn-outline-secondary btn-sm ms-1">Абонементы</button><button id="visitsBtn" class="btn btn-outline-secondary btn-sm ms-1">Посещения</button><button id="paymentsBtn" class="btn btn-outline-secondary btn-sm ms-1">Платежи</button>
         <pre id="output" class="small mt-3 text-wrap"></pre></div></div>
     </div>
   </section>
